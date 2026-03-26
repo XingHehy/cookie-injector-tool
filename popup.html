@@ -1,0 +1,224 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: system-ui;
+      }
+      body {
+        width: 520px;
+        height: 520px;
+        display: flex;
+        flex-direction: column;
+        background: #f5f7fa;
+      }
+
+      /* header */
+      .header {
+        padding: 12px;
+        text-align: center;
+        font-weight: 600;
+        background: #fff;
+        border-bottom: 1px solid #eee;
+      }
+
+      /* tabs */
+      .tabs {
+        display: flex;
+        background: #fff;
+      }
+      .tab {
+        flex: 1;
+        text-align: center;
+        padding: 10px;
+        cursor: pointer;
+      }
+      .tab.active {
+        color: #1a73e8;
+        border-bottom: 2px solid #1a73e8;
+      }
+
+      /* content */
+      .content {
+        flex: 1;
+        padding: 12px;
+        overflow: auto;
+        max-height: 360px;
+      }
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      #tab2.tab-content.active {
+        height: 100%;
+      }
+
+      /* card */
+      .card {
+        background: #fff;
+        padding: 12px;
+        border-radius: 10px;
+        height: 295px;
+      }
+
+      /* textarea */
+      textarea {
+        width: 100%;
+        height: 255px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 8px;
+      }
+
+      /* buttons */
+      .footer {
+        padding: 10px;
+        background: #fff;
+        border-top: 1px solid #eee;
+      }
+      .button-row {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      button {
+        flex: 1;
+        padding: 8px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: #1a73e8;
+        color: #fff;
+      }
+      .btn-success {
+        background: #34a853;
+        color: #fff;
+      }
+      .btn-warning {
+        background: #fbbc04;
+      }
+      .btn-gray {
+        background: #e8eaed;
+      }
+
+      /* table */
+      .cookie-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      .cookie-table th,
+      .cookie-table td {
+        border: 1px solid #eee;
+        padding: 6px;
+      }
+      .cookie-table th {
+        background: #f5f7fa;
+      }
+      .cookie-table td {
+        word-break: break-all;
+      }
+      #tab2 .card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 0;
+      }
+      .table-wrap {
+        flex: 1;
+        overflow: auto;
+      }
+      .table-wrap .cookie-table th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+
+      #log {
+        font-size: 12px;
+        margin-top: 6px;
+        color: #666;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header">Cookie Tool</div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="tab1">导入/导出</div>
+      <div class="tab" data-tab="tab2">编辑</div>
+    </div>
+
+    <div class="content">
+      <!-- Tab1 -->
+      <div id="tab1" class="tab-content active">
+        <div class="card">
+          <textarea
+            id="cookieText"
+            placeholder="支持 Header / JSON / Netscape"
+          ></textarea>
+          <div id="log"></div>
+        </div>
+
+        <div class="button-row">
+          <button id="inject" class="btn-primary">注入</button>
+          <button id="clear" class="btn-gray">清空</button>
+        </div>
+      </div>
+
+      <!-- Tab2 -->
+      <div id="tab2" class="tab-content">
+        <div class="card">
+          <div class="table-wrap">
+            <table class="cookie-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Value</th>
+                <th>Domain</th>
+                <th>Path</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+              <tbody id="cookieTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 全局导出 -->
+    <div class="footer">
+      <div class="button-row">
+        <button id="exportHeader" class="btn-success">导出 Header</button>
+        <button id="exportJsonArray" class="btn-success">导出 JSON数组</button>
+        <button id="exportJsonObject" class="btn-success">导出 JSON对象</button>
+        <button id="exportNetscape" class="btn-warning">导出 Netscape</button>
+      </div>
+<!-- 版权 -->
+<div style="text-align:center; font-size:12px; color:#888; margin-top:6px; padding:4px 0;">
+  <a 
+    href="https://github.com/XingHehy/cookie-injector-tool" 
+    target="_blank" 
+    style="color:#1a73e8; text-decoration:none; font-weight:500;"
+    onmouseover="this.style.textDecoration='underline'"
+    onmouseout="this.style.textDecoration='none'"
+  >
+    XingHehy © Cookie Injector Tool
+  </a>
+</div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
